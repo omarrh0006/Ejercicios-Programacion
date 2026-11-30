@@ -41,37 +41,44 @@ public class Main {
         return numero;
     }
 
-
     public static void mostrarMenu() {
-        String menu = JOptionPane.showInputDialog(null, " MENU \n" +
-                " a) el valor máximo y el mínimo.\n" +
-                " b) Solicitar un número y buscarlo.\n" +
-                " c) borrar núemro\n" +
-                " d) Convertir el arrayList en un array.\n" +
-                " e) mostrar el número de elementos que contiene la lista.\n" +
-                " f) Insertar un nuevo elemento por el final.\n" +
-                " g) Insertar un nuevo elemento en la posición que te indique el usuario.\n" +
-                " h) Borrar un elemento de una posición concreta.\n" +
-                " i) Calcular la sumaylamediaaritmética de los valores contenidos.\n" +
-                " j) Finalizar.\n");
-        menu = menu.toLowerCase();
-        switch (menu) {
-            case "a" -> f1();
-            case "b" ->f2();
-            case "c" ->f3();
-            case "d" ->f4();
-            case "e" ->f5();
-            case "f" ->f6();
-            //case "g" ->f7();
-            //case "h" ->f8();
-            //case "i" ->f9();
-            //case "j" ->f10(),
-            //default -> JOptionPane.showMessageDialog(null,"Opcion incorrecta");
+            String menu;
 
+            do {
+                menu = JOptionPane.showInputDialog(null, " MENU \n" +
+                        " a) el valor máximo y el mínimo.\n" +
+                        " b) Solicitar un número y buscarlo.\n" +
+                        " c) borrar número\n" +
+                        " d) Convertir el arrayList en un array.\n" +
+                        " e) mostrar el número de elementos que contiene la lista.\n" +
+                        " f) Insertar un nuevo elemento por el final.\n" +
+                        " g) Insertar un nuevo elemento en la posición.\n" +
+                        " h) Borrar un elemento de una posición concreta.\n" +
+                        " i) Calcular la suma y la media aritmética.\n" +
+                        " j) Finalizar.\n");
 
+                if (menu != null) {
+                    menu = menu.toLowerCase();
+
+                    switch (menu) {
+                        case "a" -> f1();
+                        case "b" -> f2();
+                        case "c" -> f3();
+                        case "d" -> f4();
+                        case "e" -> f5();
+                        case "f" -> f6();
+                        case "g" -> f7();
+                        case "h" -> f8();
+                        case "i" -> f9();
+                        case "j" -> JOptionPane.showMessageDialog(null, "Cerrando el programa");
+                        default -> JOptionPane.showMessageDialog(null, "Opción incorrecta");
+                    }
+                }
+
+            } while (menu != null && !menu.equals("j"));
         }
 
-    }
+
     public static void f1(){
       double numeroMax= lista1.get(0);
       double numeromin=lista1.get(0);
@@ -122,6 +129,19 @@ public class Main {
         double numero= Double.parseDouble(JOptionPane.showInputDialog(null,"que numero quieres añadir"));
         int posicion= Integer.parseInt(JOptionPane.showInputDialog(null,"en que posción quieres añadir el numero"));
         lista1.add(posicion,numero);
+    }
+    public static void f8(){
+        int posicion= Integer.parseInt(JOptionPane.showInputDialog(null," que posción de número quieres borrar el numero"));
+        lista1.remove(posicion);
+    }
+    public static void f9(){
+        double suma=0;
+        double media;
+        for (int i=0;i< lista1.size();i++){
+            suma=suma + lista1.get(i);
+        }
+        media=suma/ lista1.size();
+        JOptionPane.showMessageDialog(null,"La media de la lista es de "+ media);
     }
 
 }
