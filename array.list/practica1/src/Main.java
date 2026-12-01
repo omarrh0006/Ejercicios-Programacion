@@ -9,7 +9,7 @@ public class Main {
     public static void main(String[] args) {
 
         try {
-            lista1 = new ArrayList();
+            lista1 = new ArrayList<>();
             pedirNumero();
             mostrarMenu();
         } catch (Exception e) {
