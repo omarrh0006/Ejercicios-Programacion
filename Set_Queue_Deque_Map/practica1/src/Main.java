@@ -136,7 +136,7 @@ public class Main {
             }
 
         } else if (posicion.equalsIgnoreCase("b")) {
-            if (porteros.contains(nombre)){
+            if (defensas.contains(nombre)){
                 JOptionPane.showMessageDialog(null,"Este nombre ya existe");
             }else{
                 defensas.add(nombre);
