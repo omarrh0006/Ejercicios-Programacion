@@ -1,18 +1,52 @@
+
 import javax.swing.*;
+import java.time.LocalDate;
+import java.time.Period;
 
 public class Persona {
-    String nombre;
-    int diaNacimiento;
-    int mesnacimiento;
-    int anllonacimiento;
-    String direccion;
-    int codigoPostal;
-    String ciudad;
+
+    private String nombre;
+    private int diaNacimiento;
+    private int mesnacimiento;
+    private int anllonacimiento;
+    private String direccion;
+    private String codigoPostal;
+    private String ciudad;
 
     public Persona() {
     }
 
-    public Persona(String nombre, String ciudad, int codigoPostal, String direccion, int anllonacimiento, int mesnacimiento, int diaNacimiento) {
+    public Persona(String nombre, String ciudad, String codigoPostal,
+                   String direccion, int anllonacimiento,
+                   int mesnacimiento, int diaNacimiento) {
+
+        if (nombre == null || nombre.trim().isEmpty()) {
+            throw new IllegalArgumentException("El nombre no puede estar vacío");
+        }
+
+        if (ciudad == null || ciudad.trim().isEmpty()) {
+            throw new IllegalArgumentException("La ciudad no puede estar vacía");
+        }
+
+        if (direccion == null || direccion.trim().isEmpty()) {
+            throw new IllegalArgumentException("La dirección no puede estar vacía");
+        }
+
+        if (codigoPostal == null || !codigoPostal.matches("[0-9]{5}")) {
+            throw new IllegalArgumentException("El código postal debe tener 5 cifras");
+        }
+
+        try {
+            LocalDate.of(anllonacimiento, mesnacimiento, diaNacimiento);
+        } catch (Exception e) {
+            throw new IllegalArgumentException("La fecha de nacimiento no es válida");
+        }
+
+        if (LocalDate.of(anllonacimiento, mesnacimiento, diaNacimiento)
+                .isAfter(LocalDate.now())) {
+            throw new IllegalArgumentException("La fecha de nacimiento no puede ser futura");
+        }
+
         this.nombre = nombre;
         this.ciudad = ciudad;
         this.codigoPostal = codigoPostal;
@@ -38,11 +72,11 @@ public class Persona {
         this.ciudad = ciudad;
     }
 
-    public int getCodigoPostal() {
+    public String getCodigoPostal() {
         return codigoPostal;
     }
 
-    public void setCodigoPostal(int codigoPostal) {
+    public void setCodigoPostal(String codigoPostal) {
         this.codigoPostal = codigoPostal;
     }
 
@@ -78,49 +112,90 @@ public class Persona {
         this.diaNacimiento = diaNacimiento;
     }
 
-    public void analizarDatos() {
+    // 1. Encontrar a la persona de mayor edad
+    public static void nombreMayor() {
 
-        int maxAnllo = Main.listaPersonas.get(0).getAnllonacimiento();
-        int maxMes = Main.listaPersonas.get(0).getMesnacimiento();
-        int maxDay = Main.listaPersonas.get(0).getDiaNacimiento();
+        if (Main.listaPersonas.isEmpty()) {
+            JOptionPane.showMessageDialog(null, "No hay personas");
+        } else {
 
-        String maxEdad = Main.listaPersonas.get(0).getNombre();
+            Persona personaMayor = Main.listaPersonas.get(0);
 
-        for (int i = 1; i < Main.listaPersonas.size(); i++) {
+            for (int i = 1; i < Main.listaPersonas.size(); i++) {
 
-            if (Main.listaPersonas.get(i).getAnllonacimiento() < maxAnllo) {
+                Persona personaActual = Main.listaPersonas.get(i);
 
-                maxAnllo = Main.listaPersonas.get(i).getAnllonacimiento();
-                maxMes = Main.listaPersonas.get(i).getMesnacimiento();
-                maxDay = Main.listaPersonas.get(i).getDiaNacimiento();
-                maxEdad = Main.listaPersonas.get(i).getNombre();
+                LocalDate fechaActual = LocalDate.of(
+                        personaActual.getAnllonacimiento(),
+                        personaActual.getMesnacimiento(),
+                        personaActual.getDiaNacimiento()
+                );
 
-            } else if (Main.listaPersonas.get(i).getAnllonacimiento() == maxAnllo) {
+                LocalDate fechaMayor = LocalDate.of(
+                        personaMayor.getAnllonacimiento(),
+                        personaMayor.getMesnacimiento(),
+                        personaMayor.getDiaNacimiento()
+                );
 
-                if (Main.listaPersonas.get(i).getMesnacimiento() < maxMes) {
-
-                    maxAnllo = Main.listaPersonas.get(i).getAnllonacimiento();
-                    maxMes = Main.listaPersonas.get(i).getMesnacimiento();
-                    maxDay = Main.listaPersonas.get(i).getDiaNacimiento();
-                    maxEdad = Main.listaPersonas.get(i).getNombre();
-
-                } else if (Main.listaPersonas.get(i).getMesnacimiento() == maxMes) {
-
-                    if (Main.listaPersonas.get(i).getDiaNacimiento() < maxDay) {
-
-                        maxAnllo = Main.listaPersonas.get(i).getAnllonacimiento();
-                        maxMes = Main.listaPersonas.get(i).getMesnacimiento();
-                        maxDay = Main.listaPersonas.get(i).getDiaNacimiento();
-                        maxEdad = Main.listaPersonas.get(i).getNombre();
-
-                    }
+                if (fechaActual.isBefore(fechaMayor)) {
+                    personaMayor = personaActual;
                 }
+            }
+
+            JOptionPane.showMessageDialog(null,
+                    "La persona de mayor edad es: " + personaMayor.getNombre());
+        }
+    }
+
+    // 2. Mostrar las personas que viven en Elche
+    public static void residenciaElche() {
+
+        String nombres = "";
+        boolean encontrado = false;
+
+        for (int i = 0; i < Main.listaPersonas.size(); i++) {
+
+            Persona persona = Main.listaPersonas.get(i);
+
+            if (persona.getCiudad().equalsIgnoreCase("Elche")) {
+
+                nombres += persona.getNombre() + "\n";
+                encontrado = true;
             }
         }
 
-        JOptionPane.showMessageDialog(null, "La persona de mayor edad es: " + maxEdad);
+        if (encontrado) {
+            JOptionPane.showMessageDialog(null,
+                    "Personas que viven en Elche:\n" + nombres);
+        } else {
+            JOptionPane.showMessageDialog(null,
+                    "No hay personas que vivan en Elche");
+        }
     }
 
+    // 3. Contar las personas mayores de edad
+    public static void mayoresEdad() {
 
+        int contador = 0;
+
+        for (int i = 0; i < Main.listaPersonas.size(); i++) {
+
+            Persona persona = Main.listaPersonas.get(i);
+
+            LocalDate fechaNacimiento = LocalDate.of(
+                    persona.getAnllonacimiento(),
+                    persona.getMesnacimiento(),
+                    persona.getDiaNacimiento()
+            );
+
+            int edad = Period.between(fechaNacimiento, LocalDate.now()).getYears();
+
+            if (edad >= 18) {
+                contador++;
+            }
+        }
+
+        JOptionPane.showMessageDialog(null,
+                "Número de personas mayores de edad: " + contador);
     }
-
+}
